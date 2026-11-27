@@ -224,7 +224,7 @@ function homePage() {
         <a class="text-link" href="/work/">Explore all projects <span aria-hidden="true">↗</span></a>
       </div>
       <div class="project-grid project-grid--home">${projects.map(projectCard).join("")}</div>
-      <p class="project-disclaimer reveal">Screenshots show the supplied FoodNest and LMS interfaces; additional project views can be added when available.</p>
+      <p class="project-disclaimer reveal">Project screenshots are supplied interface views; additional application views can be added when available.</p>
     </section>
 
     <section class="about-preview">
@@ -284,13 +284,13 @@ function workPage() {
     <section class="page-intro section-wrap">
       <p class="eyebrow reveal">From idea to implementation</p>
       <h1 class="reveal">Selected <em>work</em></h1>
-      <p class="intro-copy reveal">Two practical full-stack applications shaped by curiosity, iteration, and a growing development toolkit.</p>
+      <p class="intro-copy reveal">Practical web applications shaped by curiosity, iteration, and a growing development toolkit.</p>
       <div class="work-count reveal"><span>Web development</span><span>${String(projects.length).padStart(2, "0")} selected projects <span aria-hidden="true">↓</span></span></div>
     </section>
     <section class="section section-wrap work-list" aria-label="Selected projects">
       <div class="project-grid project-grid--work">${projects.map(projectCard).join("")}</div>
     </section>
-    <section class="work-note section-wrap reveal"><span class="availability-dot"></span><p>The project cards use supplied screenshots; additional application views can be added when available. <a href="/contact/">Get in touch</a></p></section>
+    <section class="work-note section-wrap reveal"><span class="availability-dot"></span><p>Project cards use supplied screenshots and live demos when available. <a href="/contact/">Get in touch</a></p></section>
   `;
 }
 
@@ -483,11 +483,42 @@ document.querySelector(`[data-nav="${isProject ? "work" : routeName}"]`)?.setAtt
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
 const menuToggle = document.querySelector(".menu-toggle");
+const primaryNav = document.querySelector(".primary-nav");
+const mobileNavigation = window.matchMedia("(max-width: 760px)");
+const setMenuOpen = (open) => {
+  menuToggle?.setAttribute("aria-expanded", String(open));
+  menuToggle?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  const menuLabel = menuToggle?.querySelector(".menu-toggle__label");
+  if (menuLabel) menuLabel.textContent = open ? "Close" : "Menu";
+  primaryNav?.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
+};
 menuToggle?.addEventListener("click", () => {
   const open = menuToggle.getAttribute("aria-expanded") !== "true";
-  menuToggle.setAttribute("aria-expanded", String(open));
-  document.querySelector(".primary-nav")?.classList.toggle("is-open", open);
-  document.body.classList.toggle("menu-open", open);
+  setMenuOpen(open);
+  if (open) primaryNav?.querySelector("a")?.focus();
+});
+document.addEventListener("keydown", (event) => {
+  if (menuToggle?.getAttribute("aria-expanded") !== "true") return;
+  if (event.key === "Escape") {
+    setMenuOpen(false);
+    menuToggle.focus();
+    return;
+  }
+  if (event.key !== "Tab" || !primaryNav) return;
+  const focusableItems = [...primaryNav.querySelectorAll("a, button")];
+  const firstItem = focusableItems[0];
+  const lastItem = focusableItems[focusableItems.length - 1];
+  if (event.shiftKey && document.activeElement === firstItem) {
+    event.preventDefault();
+    lastItem?.focus();
+  } else if (!event.shiftKey && document.activeElement === lastItem) {
+    event.preventDefault();
+    firstItem?.focus();
+  }
+});
+mobileNavigation.addEventListener("change", (event) => {
+  if (!event.matches) setMenuOpen(false);
 });
 
 const themeToggle = document.querySelector(".theme-toggle");
@@ -587,11 +618,9 @@ if (motionAllowed && window.matchMedia("(hover: hover) and (pointer: fine)").mat
     });
   });
 }
-document.querySelectorAll(".primary-nav a").forEach((link) => {
+primaryNav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    menuToggle?.setAttribute("aria-expanded", "false");
-    document.querySelector(".primary-nav")?.classList.remove("is-open");
-    document.body.classList.remove("menu-open");
+    setMenuOpen(false);
   });
 });
 
