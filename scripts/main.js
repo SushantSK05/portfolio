@@ -5,6 +5,7 @@ const contactFormEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
 const resumeUrl = "/assets/sushant-shivaputra-kumbar-resume.pdf";
 const resumeDownloadName = "Sushant_Shivaputra_Kumbar_Resume.pdf";
 const downloadIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const pdfIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6V2Zm8 0v5h5M9 13h6M9 17h6M9 9h2" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const emailComposeUrl = (subject, body = "") =>
   `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
@@ -16,6 +17,12 @@ const localCredentialPhoto = (url, alt, label) =>
   showLocalCredentialPhotos
     ? `<a class="credential-image" href="${url}" target="_blank" rel="noreferrer" aria-label="${label}">${image(url, alt)}</a>`
     : "";
+
+const pdfDownload = (url, name) =>
+  `<a class="pdf-download" href="${url}" download="${name}" aria-label="Download ${name}">
+    <span class="pdf-download__name">${name}</span>
+    <span class="pdf-download__icon">${pdfIcon}${downloadIcon}</span>
+  </a>`;
 
 const projectMeta = (project) => `${project.category} <span aria-hidden="true">·</span> ${project.year || project.client}`;
 
@@ -271,6 +278,7 @@ function homePage() {
             <p class="eyebrow">Feb – May 2026 · Internship</p>
             <h3>Python Full Stack Using AI</h3>
             <div class="experience-employer"><img src="/assets/kodnest-logo.png" alt="KodNest logo" loading="lazy" decoding="async"><span>KodNest Technologies Pvt. Ltd.</span></div>
+            ${pdfDownload("/assets/Internship-Certificate.pdf", "Internship Certificate.pdf")}
           </figcaption>
         </figure>
         <figure class="credential-card credential-card--text reveal">
@@ -279,6 +287,7 @@ function homePage() {
             <p class="eyebrow">KodNest · Course certificate</p>
             <h3>Python Full Stack Development Using AI</h3>
             <div class="experience-employer"><img src="/assets/kodnest-logo.png" alt="KodNest logo" loading="lazy" decoding="async"><span>KodNest Technologies Pvt. Ltd.</span></div>
+            ${pdfDownload("/assets/Course-Certificate.pdf", "Course Certificate.pdf")}
           </figcaption>
         </figure>
       </div>
@@ -353,15 +362,15 @@ function aboutPage() {
       <div class="credential-grid academic-records__grid">
         <figure class="credential-card credential-card--text reveal">
           ${localCredentialPhoto("/assets/sslc-marks-card.jpg", "Karnataka SSLC marks card", "Open the SSLC marks card")}
-          <figcaption><p class="eyebrow">Karnataka SSLC · 2020</p><h3>10th Standard (SSLC)</h3><p>472 / 625 · 75.52%</p></figcaption>
+          <figcaption><p class="eyebrow">Karnataka SSLC · 2020</p><h3>10th Standard (SSLC)</h3><p>472 / 625 · 75.52%</p>${pdfDownload("/assets/10th-Marksheet.pdf", "10th Marksheet.pdf")}</figcaption>
         </figure>
         <figure class="credential-card credential-card--text reveal">
           ${localCredentialPhoto("/assets/puc-marks-card.jpg", "Karnataka Pre-University Examination marks card", "Open the 2nd PUC marks card")}
-          <figcaption><p class="eyebrow">Pre-University · April 2022</p><h3>12th Standard (2nd PUC)</h3><p>440 / 600 · 73.33% · First Class</p></figcaption>
+          <figcaption><p class="eyebrow">Pre-University · April 2022</p><h3>12th Standard (2nd PUC)</h3><p>440 / 600 · 73.33% · First Class</p>${pdfDownload("/assets/12th-Marksheet.pdf", "12th Marksheet.pdf")}</figcaption>
         </figure>
         <figure class="credential-card credential-card--text reveal">
           ${localCredentialPhoto("/assets/degree-certificate-vtu.jpg", "Visvesvaraya Technological University degree certificate", "Open the Visvesvaraya Technological University degree certificate")}
-          <figcaption><p class="eyebrow">VTU, Belagavi · July 2026</p><h3>Bachelor of Engineering</h3><p>Electronics and Communication Engineering · CGPA: 8.33 / 10 · First Class with Distinction</p></figcaption>
+          <figcaption><p class="eyebrow">VTU, Belagavi · July 2026</p><h3>Bachelor of Engineering</h3><p>Electronics and Communication Engineering · CGPA: 8.33 / 10 · First Class with Distinction</p>${pdfDownload("/assets/Degree-Certificate.pdf", "Degree Certificate.pdf")}</figcaption>
         </figure>
       </div>
     </section>
@@ -372,11 +381,11 @@ function aboutPage() {
       <div class="credential-grid credentials__grid">
         <figure class="credential-card credential-card--text reveal">
           ${localCredentialPhoto("/assets/certificate-python-full-stack-ai.jpg", "Python Full Stack Development Using AI course certificate", "Open the Python Full Stack Development Using AI course certificate")}
-          <figcaption><p class="eyebrow">KodNest · 11 June 2026</p><h3>Python Full Stack Development Using AI</h3><p>Six-month training program covering Python, web development, SQL, and generative AI.</p></figcaption>
+          <figcaption><p class="eyebrow">KodNest · 11 June 2026</p><h3>Python Full Stack Development Using AI</h3><p>Six-month training program covering Python, web development, SQL, and generative AI.</p>${pdfDownload("/assets/Course-Certificate.pdf", "Course Certificate.pdf")}</figcaption>
         </figure>
         <figure class="credential-card credential-card--text reveal">
           ${localCredentialPhoto("/assets/certificate-internship-kodnest.jpg", "Python Full Stack Using AI internship certificate", "Open the KodNest internship certificate")}
-          <figcaption><p class="eyebrow">KodNest Campus2 · 2026</p><h3>Python Full Stack Using AI Internship</h3><p>Onsite internship completed from 9 February to 9 May 2026.</p></figcaption>
+          <figcaption><p class="eyebrow">KodNest Campus2 · 2026</p><h3>Python Full Stack Using AI Internship</h3><p>Onsite internship completed from 9 February to 9 May 2026.</p>${pdfDownload("/assets/Internship-Certificate.pdf", "Internship Certificate.pdf")}</figcaption>
         </figure>
       </div>
     </section>
