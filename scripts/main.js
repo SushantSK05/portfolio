@@ -8,6 +8,12 @@ const emailComposeUrl = (subject, body = "") =>
 const image = (url, alt, className = "", loading = "lazy") =>
   `<img class="${className}" src="${url}" alt="${alt}" loading="${loading}" fetchpriority="${loading === "eager" ? "high" : "auto"}" decoding="async">`;
 
+const showLocalCredentialPhotos = ["localhost", "127.0.0.1"].includes(location.hostname);
+const localCredentialPhoto = (url, alt, label) =>
+  showLocalCredentialPhotos
+    ? `<a class="credential-image" href="${url}" target="_blank" rel="noreferrer" aria-label="${label}">${image(url, alt)}</a>`
+    : "";
+
 const projectMeta = (project) => `${project.category} <span aria-hidden="true">·</span> ${project.year || project.client}`;
 
 const projectCard = (project, index) => `
@@ -135,7 +141,7 @@ function homePage() {
         <p>I build responsive web applications and explore the power of AI to create smarter digital solutions. My approach brings clean code, creative thinking, and continuous learning together.</p>
         <div class="hero-actions">
           <a class="button button--dark" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
-          <a class="button button--outline" href="/assets/sushant-shivaputra-kumbar-resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+          <a class="button button--outline" href="/about/#credentials">View credentials <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="/contact/">Let’s connect <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -254,20 +260,16 @@ function homePage() {
         <a class="text-link" href="/about/#credentials">All credentials <span aria-hidden="true">↗</span></a>
       </div>
       <div class="credential-grid credentials-preview__grid">
-        <figure class="credential-card reveal">
-          <a class="credential-image" href="/assets/certificate-internship-kodnest.jpg" target="_blank" rel="noreferrer" aria-label="Open the KodNest internship certificate">
-            ${image("/assets/certificate-internship-kodnest.jpg", "Python Full Stack Using AI internship certificate issued by KodNest to Sushant Shivaputra Kumbar")}
-          </a>
+        <figure class="credential-card credential-card--text reveal">
+          ${localCredentialPhoto("/assets/certificate-internship-kodnest.jpg", "Python Full Stack Using AI internship certificate", "Open the KodNest internship certificate")}
           <figcaption>
             <p class="eyebrow">Feb – May 2026 · Internship</p>
             <h3>Python Full Stack Using AI</h3>
             <div class="experience-employer"><img src="/assets/kodnest-logo.png" alt="KodNest logo" loading="lazy" decoding="async"><span>KodNest Technologies Pvt. Ltd.</span></div>
           </figcaption>
         </figure>
-        <figure class="credential-card reveal">
-          <a class="credential-image" href="/assets/certificate-python-full-stack-ai.jpg" target="_blank" rel="noreferrer" aria-label="Open the KodNest Python Full Stack Development Using AI course certificate">
-            ${image("/assets/certificate-python-full-stack-ai.jpg", "Python Full Stack Development Using AI course certificate issued by KodNest to Sushant Shivaputra Kumbar")}
-          </a>
+        <figure class="credential-card credential-card--text reveal">
+          ${localCredentialPhoto("/assets/certificate-python-full-stack-ai.jpg", "Python Full Stack Development Using AI course certificate", "Open the KodNest Python Full Stack Development Using AI course certificate")}
           <figcaption>
             <p class="eyebrow">KodNest · Course certificate</p>
             <h3>Python Full Stack Development Using AI</h3>
@@ -304,7 +306,7 @@ function aboutPage() {
         <div class="about-social-links reveal" aria-label="Social profiles">
           <a href="https://www.linkedin.com/in/sushant-shivaputra-kumbar-268321351" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/SushantSK05" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="/assets/sushant-shivaputra-kumbar-resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+          <a href="#credentials">Credentials <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="about-hero__photo reveal">
@@ -343,45 +345,34 @@ function aboutPage() {
       </div>
       <p class="academic-records__intro reveal">Official results and certificates from my secondary, pre-university, and engineering studies.</p>
       <div class="credential-grid academic-records__grid">
-        <figure class="credential-card reveal">
-          <a class="credential-image" href="/assets/sslc-marks-card.jpg" target="_blank" rel="noreferrer" aria-label="Open the SSLC marks card">
-            ${image("/assets/sslc-marks-card.jpg", "Karnataka SSLC marks card showing 472 out of 625 marks and 75.52 percent")}
-          </a>
+        <figure class="credential-card credential-card--text reveal">
+          ${localCredentialPhoto("/assets/sslc-marks-card.jpg", "Karnataka SSLC marks card", "Open the SSLC marks card")}
           <figcaption><p class="eyebrow">Karnataka SSLC · 2020</p><h3>10th Standard (SSLC)</h3><p>472 / 625 · 75.52%</p></figcaption>
         </figure>
-        <figure class="credential-card reveal">
-          <a class="credential-image" href="/assets/puc-marks-card.jpg" target="_blank" rel="noreferrer" aria-label="Open the 2nd PUC marks card">
-            ${image("/assets/puc-marks-card.jpg", "Karnataka Pre-University Examination certificate showing 440 out of 600 marks and First Class")}
-          </a>
+        <figure class="credential-card credential-card--text reveal">
+          ${localCredentialPhoto("/assets/puc-marks-card.jpg", "Karnataka Pre-University Examination marks card", "Open the 2nd PUC marks card")}
           <figcaption><p class="eyebrow">Pre-University · April 2022</p><h3>12th Standard (2nd PUC)</h3><p>440 / 600 · 73.33% · First Class</p></figcaption>
         </figure>
-        <figure class="credential-card reveal">
-          <a class="credential-image" href="/assets/degree-certificate-vtu.jpg" target="_blank" rel="noreferrer" aria-label="Open the Visvesvaraya Technological University degree certificate">
-            ${image("/assets/degree-certificate-vtu.jpg", "Bachelor of Engineering degree certificate in Electronics and Communication Engineering awarded with First Class with Distinction")}
-          </a>
+        <figure class="credential-card credential-card--text reveal">
+          ${localCredentialPhoto("/assets/degree-certificate-vtu.jpg", "Visvesvaraya Technological University degree certificate", "Open the Visvesvaraya Technological University degree certificate")}
           <figcaption><p class="eyebrow">VTU, Belagavi · July 2026</p><h3>Bachelor of Engineering</h3><p>Electronics and Communication Engineering · CGPA: 8.33 / 10 · First Class with Distinction</p></figcaption>
         </figure>
       </div>
     </section>
-    <section class="credentials section-wrap" aria-labelledby="credentials-heading">
+    <section class="credentials section-wrap" id="credentials" aria-labelledby="credentials-heading">
       <div class="section-heading reveal">
         <div><p class="eyebrow">Milestones and certifications</p><h2 id="credentials-heading">Credentials <em>&amp; learning</em></h2></div>
       </div>
       <div class="credential-grid credentials__grid">
-        <figure class="credential-card reveal">
-          <a class="credential-image" href="/assets/certificate-python-full-stack-ai.jpg" target="_blank" rel="noreferrer" aria-label="Open the Python Full Stack Development Using AI course certificate">
-            ${image("/assets/certificate-python-full-stack-ai.jpg", "Python Full Stack Development Using AI course certificate issued to Sushant Shivaputra Kumbar")}
-          </a>
+        <figure class="credential-card credential-card--text reveal">
+          ${localCredentialPhoto("/assets/certificate-python-full-stack-ai.jpg", "Python Full Stack Development Using AI course certificate", "Open the Python Full Stack Development Using AI course certificate")}
           <figcaption><p class="eyebrow">KodNest · 11 June 2026</p><h3>Python Full Stack Development Using AI</h3><p>Six-month training program covering Python, web development, SQL, and generative AI.</p></figcaption>
         </figure>
-        <figure class="credential-card reveal">
-          <a class="credential-image" href="/assets/certificate-internship-kodnest.jpg" target="_blank" rel="noreferrer" aria-label="Open the KodNest internship certificate">
-            ${image("/assets/certificate-internship-kodnest.jpg", "Python Full Stack Using AI internship certificate issued to Sushant Shivaputra Kumbar")}
-          </a>
+        <figure class="credential-card credential-card--text reveal">
+          ${localCredentialPhoto("/assets/certificate-internship-kodnest.jpg", "Python Full Stack Using AI internship certificate", "Open the KodNest internship certificate")}
           <figcaption><p class="eyebrow">KodNest Campus2 · 2026</p><h3>Python Full Stack Using AI Internship</h3><p>Onsite internship completed from 9 February to 9 May 2026.</p></figcaption>
         </figure>
       </div>
-      <a class="text-link resume-link reveal" href="/assets/sushant-shivaputra-kumbar-resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
     </section>
     <section class="about-closer section-wrap reveal">
       <p class="eyebrow">Open to opportunities</p><h2>Let’s build<br>something <em>useful.</em></h2>

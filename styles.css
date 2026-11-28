@@ -196,10 +196,14 @@ h1, h2, h3, p { margin-top: 0; }
 .experience-employer { display: flex; align-items: center; gap: .75rem; margin: .55rem 0 .8rem; color: var(--ink); font-size: .75rem; font-weight: 600; }
 .experience-employer img { width: 7rem; height: 3rem; padding: .15rem; border-radius: .35rem; background: #fff; object-fit: contain; }
 .experience-employer--college img { width: 3rem; height: 3rem; padding: .15rem; border-radius: .4rem; }
-.resume-link { margin-top: 1.5rem; }
 .credentials { margin-top: clamp(5rem, 9vw, 8rem); }
 .credential-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
 .credential-card { min-width: 0; margin: 0; }
+.credential-card--text { padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.credential-card--text figcaption { padding: 0; }
+.credential-image { display: block; overflow: hidden; aspect-ratio: 1.4; padding: .6rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.credential-image img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
+.credential-image:hover img { transform: scale(1.025); }
 .credential-image { display: block; overflow: hidden; aspect-ratio: 1.4; padding: .6rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
 .credential-image img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
 .credential-image:hover img { transform: scale(1.025); }
