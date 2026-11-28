@@ -296,6 +296,7 @@ h1, h2, h3, p { margin-top: 0; }
   .primary-nav a:not(.nav-contact) { display: flex; min-height: 3.75rem; align-items: center; border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); font-family: var(--serif); font-size: clamp(2rem, 8vw, 3rem); letter-spacing: -.06em; }
   .primary-nav a:not(.nav-contact)::after { display: none; }
   .nav-contact { align-self: flex-start; min-height: 2.9rem; margin-top: 1rem; font-size: .9rem !important; }
+  .resume-download-icon { align-self: flex-start; width: 3rem; flex-basis: 3rem; margin-top: .7rem; }
   .theme-toggle { align-self: flex-start; min-height: 2.8rem; margin-top: .35rem; font-size: .82rem; }
   .hero { padding-top: 4.5rem; }
   .hero-title { margin-top: 1.7rem; font-size: clamp(3.2rem, 12.5vw, 6rem); }
@@ -477,6 +478,15 @@ main { animation: page-enter .7s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-bottom p { max-width: 31rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .hero-actions .text-link { margin-inline: .5rem; border-color: var(--line); color: var(--ink); }
+.resume-download-button { display: inline-flex; min-height: 3.25rem; align-items: center; gap: .7rem; padding: .65rem .95rem .65rem .65rem; border: 1px solid var(--line); border-radius: 99px; font-size: .77rem; font-weight: 600; transition: border-color .25s ease, background .25s ease, color .25s ease, transform .25s ease; }
+.resume-download-button__icon { display: grid; width: 1.85rem; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--accent); color: var(--paper); }
+.resume-download-button__icon svg { width: 1.05rem; height: 1.05rem; }
+.resume-download-button:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); transform: translateY(-3px); }
+.resume-download-icon { display: grid; width: 2.7rem; aspect-ratio: 1; flex: 0 0 2.7rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease; }
+.resume-download-icon svg { width: 1.05rem; height: 1.05rem; }
+.resume-download-icon:hover { border-color: var(--accent); background: var(--accent); color: var(--paper); transform: translateY(-2px); }
+.about-social-links a span:has(svg) { display: grid; width: 1rem; height: 1rem; place-items: center; }
+.about-social-links a span svg { width: 1rem; height: 1rem; }
 .button--outline { border-color: var(--line); background: transparent; color: var(--ink); }
 .button--outline:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .button--dark:hover { background: var(--accent); color: #141719; }

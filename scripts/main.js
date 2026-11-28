@@ -2,6 +2,9 @@ import { projects } from "../data/projects.js";
 
 const contactEmail = "sksushant063@gmail.com";
 const contactFormEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+const resumeUrl = "/assets/sushant-shivaputra-kumbar-resume.pdf";
+const resumeDownloadName = "Sushant_Shivaputra_Kumbar_Resume.pdf";
+const downloadIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const emailComposeUrl = (subject, body = "") =>
   `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
@@ -46,7 +49,7 @@ const footer = `
       <a class="button button--light" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-bottom">
-      <a class="footer-wordmark" href="/" aria-label="Sushant Kumbar home">SK<span>.</span></a>
+      <a class="footer-wordmark" href="/" aria-label="Sushant S Kumbar home">SK<span>.</span></a>
       <p>Building the future, one line of code at a time.</p>
       <nav aria-label="Footer navigation">
         <a href="/">Home</a>
@@ -60,14 +63,14 @@ const footer = `
         <a href="https://www.linkedin.com/in/sushant-shivaputra-kumbar-268321351" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/SushantSK05" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <small>© <span data-year></span> Sushant Shivaputra Kumbar</small>
+      <small>© <span data-year></span> Sushant S Kumbar</small>
     </div>
   </footer>
 `;
 
 const header = `
   <header class="site-header">
-    <a class="wordmark" href="/" aria-label="Sushant Kumbar home">Sushant Kumbar<span>.</span></a>
+    <a class="wordmark" href="/" aria-label="Sushant S Kumbar home">Sushant S Kumbar<span>.</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
       <span class="menu-toggle__label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
@@ -77,6 +80,7 @@ const header = `
       <a href="/#skills">Skills</a>
       <a href="/about/" data-nav="about">About</a>
       <a class="nav-contact" href="/contact/" data-nav="contact">Let's talk <span aria-hidden="true">↗</span></a>
+      <a class="resume-download-icon" href="${resumeUrl}" download="${resumeDownloadName}" aria-label="Download resume PDF" title="Download resume PDF">${downloadIcon}</a>
       <button class="theme-toggle" type="button" aria-label="Enable light theme" aria-pressed="true"><span aria-hidden="true">◐</span><span class="theme-toggle__label">Light theme</span></button>
     </nav>
   </header>
@@ -136,18 +140,19 @@ function homePage() {
   return `
     <section class="hero section-wrap">
       <div class="hero-kicker reveal"><span class="availability-dot"></span> Available for full-time roles &amp; internships · Belagavi, India</div>
-      <h1 class="hero-title reveal"><span class="hero-name">Sushant Shivaputra Kumbar</span><br><span class="hero-role">Python Full Stack Developer</span><br><em>Turning ideas into intelligent digital experiences.</em></h1>
+      <h1 class="hero-title reveal"><span class="hero-name">Sushant S Kumbar</span><br><span class="hero-role">Python Full Stack Developer</span><br><em>Turning ideas into intelligent digital experiences.</em></h1>
       <div class="hero-bottom reveal">
         <p>I build responsive web applications and explore the power of AI to create smarter digital solutions. My approach brings clean code, creative thinking, and continuous learning together.</p>
         <div class="hero-actions">
           <a class="button button--dark" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
           <a class="button button--outline" href="/about/#credentials">View credentials <span aria-hidden="true">↗</span></a>
+          <a class="resume-download-button" href="${resumeUrl}" download="${resumeDownloadName}" aria-label="Download resume PDF"><span class="resume-download-button__icon">${downloadIcon}</span><span>Download resume</span></a>
           <a class="text-link" href="/contact/">Let’s connect <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="hero-visual reveal">
         <div class="hero-portrait">
-          ${image("/assets/sushant-kumbar.jpg", "Portrait of Sushant Shivaputra Kumbar", "", "eager")}
+          ${image("/assets/sushant-kumbar.jpg", "Portrait of Sushant S Kumbar", "", "eager")}
           <span class="hero-portrait__ring" aria-hidden="true"></span>
           <span class="hero-portrait__caption">ECE graduate · Full-stack developer</span>
         </div>
@@ -235,7 +240,7 @@ function homePage() {
 
     <section class="about-preview">
       <div class="about-preview__image reveal">
-        ${image("/assets/sushant-kumbar.jpg", "Sushant Shivaputra Kumbar in a dark suit and white shirt")}
+        ${image("/assets/sushant-kumbar.jpg", "Sushant S Kumbar in a dark suit and white shirt")}
         <span class="photo-note">Hello, I’m Sushant.</span>
       </div>
       <div class="about-preview__copy reveal">
@@ -302,15 +307,16 @@ function aboutPage() {
       <div class="about-hero__copy">
         <p class="eyebrow reveal">A little about me</p>
         <h1 class="reveal">More than<br><em>just code.</em></h1>
-        <p class="intro-copy reveal">I’m Sushant Shivaputra Kumbar, an Electronics and Communication Engineering graduate and Python Full Stack Developer passionate about modern web applications, AI-powered solutions, and useful digital experiences.</p>
+        <p class="intro-copy reveal">I’m Sushant S Kumbar, an Electronics and Communication Engineering graduate and Python Full Stack Developer passionate about modern web applications, AI-powered solutions, and useful digital experiences.</p>
         <div class="about-social-links reveal" aria-label="Social profiles">
           <a href="https://www.linkedin.com/in/sushant-shivaputra-kumbar-268321351" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/SushantSK05" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="${resumeUrl}" download="${resumeDownloadName}" aria-label="Download resume PDF">Resume <span>${downloadIcon}</span></a>
           <a href="#credentials">Credentials <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="about-hero__photo reveal">
-        ${image("/assets/sushant-kumbar.jpg", "Sushant Shivaputra Kumbar in a dark suit and white shirt")}
+        ${image("/assets/sushant-kumbar.jpg", "Sushant S Kumbar in a dark suit and white shirt")}
         <span class="photo-note">Hello, I’m Sushant.</span>
       </div>
     </section>
@@ -419,9 +425,9 @@ function projectPage() {
   }
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
-  document.title = `${project.title} — Sushant Kumbar`;
-  document.querySelector('meta[name="description"]')?.setAttribute("content", `${project.description} ${project.category} project by Sushant Kumbar.`);
-  document.querySelector('meta[property="og:title"]')?.setAttribute("content", `${project.title} — Sushant Kumbar`);
+  document.title = `${project.title} — Sushant S Kumbar`;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", `${project.description} ${project.category} project by Sushant S Kumbar.`);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", `${project.title} — Sushant S Kumbar`);
   document.querySelector('meta[property="og:description"]')?.setAttribute("content", project.description);
   document.querySelector('meta[property="og:image"]')?.setAttribute("content", project.image);
   return `
